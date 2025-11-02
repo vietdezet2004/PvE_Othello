@@ -1,0 +1,31 @@
+/* ---------- Segmented (chọn độ khó/thuật toán) ---------- */
+.segmented{
+  display:flex; gap:12px; flex-wrap: wrap; justify-content:center;
+}
+.segmented input{ display:none; }
+.segmented label{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width: 120px; padding: 10px 16px; border-radius: 999px;
+  background: var(--panel-2); color: var(--text); font-weight: 800;
+  box-shadow: inset 0 1px 0 #ffffff12, 0 8px 16px rgba(0,0,0,.35);
+  cursor: pointer; border: 2px solid transparent;
+}
+.segmented input:checked + label{
+  background: var(--btn); color: #1a1206; border-color: #00000025;
+}
+
+/* ---------- Radio pill (chọn màu quân) ---------- */
+.radio-pill{ display:flex; gap:16px; flex-wrap: wrap; justify-content:center; }
+.radio-pill input{ display:none; }
+.radio-pill label{
+  display:inline-flex; align-items:center; gap:10px;
+  padding: 10px 14px; border-radius: 999px;
+  background: var(--panel-2); color: var(--text); cursor:pointer;
+  box-shadow: inset 0 1px 0 #ffffff12, 0 6px 12px rgba(0,0,0,.3);
+}
+.radio-pill label::before{
+  content:""; width: 16px; height:16px; border-radius: 50%;
+  border: 2px solid #91a0b3; background: transparent;
+}
+.radio-pill input:checked + label{ background: var(--btn); color: #1a1206; }
+.radio-pill input:checked + label::before{ border-color: #1a1206; background: #1a1206; }

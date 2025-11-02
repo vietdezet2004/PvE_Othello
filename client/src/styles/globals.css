@@ -1,0 +1,110 @@
+/* ---------- Theme ---------- */
+:root{
+  --bg: #11d7b4;             /* nền xanh ngọc */
+  --panel: #0f1216;          /* card tối */
+  --panel-2: #151a20;
+  --text: #eef3fb;
+  --muted: #a8b0be;
+
+  --btn: #d8893b;            /* cam */
+  --btn-hover: #c07a33;
+  --btn-ghost: #f2f5f9;
+  --btn-ghost-txt: #1f2a37;
+
+  --accent: #2d6cdf;         /* xanh dương cho vòng đánh dấu người */
+  --accent2: #e53935;        /* đỏ cho vòng đánh dấu AI */
+
+  --ring: rgba(0,0,0,.35);
+}
+
+/* Kích thước & màu cho Board dùng toàn app */
+:root{
+  --cell: 64px;        /* kích thước 1 ô */
+  --gap: 2px;          /* khe giữa ô */
+  --green: #2e8a57;    /* xanh ô */
+  --tan:   #b4875f;    /* nâu ô */
+  --wood1: #5b2315;    /* khung gỗ sáng */
+  --wood2: #2c0e07;    /* khung gỗ tối */
+  --tray:  #6b2016;    /* khay bên phải */
+  --tray2: #3a0f0b;
+}
+
+/* ---------- Reset ---------- */
+*{ box-sizing: border-box; }
+html, body, #root { height: 100%; }
+body{
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+}
+
+/* ---------- Layout chung ---------- */
+.container{ max-width: 1100px; margin: 0 auto; }
+.card{
+  background: var(--panel);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 18px 40px var(--ring);
+}
+.card.centered{ width: min(1100px, 100%); margin: 0 auto; }
+
+/* Căn giữa toàn màn hình (dọc + ngang) */
+.fullscreen{
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+/* ---------- Typography ---------- */
+h1,h2,h3{ margin: 0 0 12px; }
+h1{ font-size: 40px; }
+h2{ font-size: 28px; }
+.subtle{ color: var(--muted); }
+.text-center{ text-align: center; }
+.center{ text-align: center; }
+
+/* ---------- Buttons ---------- */
+.btn{
+  appearance: none; border: 0; outline: 0; cursor: pointer;
+  font-weight: 700; border-radius: 999px;
+  padding: 12px 22px;
+  transition: transform .06s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
+  box-shadow: 0 10px 20px rgba(0,0,0,.25), inset 0 1px 0 #ffffff22;
+}
+.btn:active{ transform: translateY(1px); }
+.btn-primary{ background: var(--btn); color: #1a1206; }
+.btn-primary:hover{ background: var(--btn-hover); }
+.btn-ghost{ background: var(--btn-ghost); color: var(--btn-ghost-txt); }
+.btn-ghost:hover{ background: #e8ecf3; }
+.btn-block{ width: 100%; }
+
+/* biến thể/nhãn nút dùng chung */
+.pill{} .secondary{} .sm{}  /* placeholder để giữ nguyên specificity từ file cũ */
+
+/* Nhóm nút */
+.actions{ display:flex; gap:16px; flex-wrap: wrap;justify-content: center }
+.equal .btn{ min-width: 160px; }
+
+/* ---------- Badge & sections ---------- */
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background: var(--panel-2); color: var(--muted);
+  padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 14px;
+}
+.section{ margin-top: 22px; }
+
+/* ---------- Status ---------- */
+.status{
+  background: #bff4e6; color:#063b31; padding: 10px 14px; border-radius: 10px;
+}
+
+/* ---------- Helpers ---------- */
+.grid-2{ display:grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.center-wrap{
+  min-height: calc(100vh - 40px);
+  display: grid; place-items: start center;
+  padding: 32px 16px 48px;
+}
+.justify-center{ justify-content: center; }

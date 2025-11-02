@@ -1,0 +1,31 @@
+/* ========== HOME PAGE (prefix .home-page) ========== */
+
+/* Layout toàn trang: canh giữa dọc/ngang */
+.home-page.fullscreen { /* đã có .fullscreen trong globals.css */ }
+
+/* Thẻ nội dung chính ở Home */
+.home-page .card{
+  width:min(720px,92vw);
+  text-align:center;
+}
+
+/* Tiêu đề & mô tả */
+.home-page .home-title{
+  margin:0 0 8px;
+  font-size:clamp(22px,3vw,32px);
+}
+.home-page .home-subtitle{
+  margin:0 0 24px;
+  color:var(--muted);
+}
+
+/* Vùng nút hành động */
+.home-page .home-actions{
+  display:flex; gap:12px; justify-content:center; flex-wrap:wrap;
+}
+
+/* Nút chính/phụ ở Home (nếu muốn khác mặc định) */
+.home-page .btn.primary{ background:var(--primary); color:#051b12; }
+.home-page .btn.primary:hover{ background:var(--primary-700); }
+.home-page .btn.secondary{ background:var(--panel-2); color:var(--white); opacity:.9; }
+.home-page .btn.secondary:hover{ opacity:1; }

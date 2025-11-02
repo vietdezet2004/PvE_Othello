@@ -1,0 +1,83 @@
+/* ===== Layout trang game (giống ảnh) ===== */
+.game-top{
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.game-top .title{ font-weight: 800; text-align: center; }
+.game-top .btn{ width: auto; justify-self: start; } /* không kéo giãn theo cột */
+.btn.sm{ padding: 6px 12px; font-size: 14px; border-radius: 999px; }
+
+.game-wrap{
+  display: grid;
+  grid-template-columns: auto 220px; /* bảng + cột phải */
+  gap: 18px;
+  align-items: start;
+  justify-content: center;
+}
+.game-left{ display: grid; gap: 12px; justify-items: start; }
+
+/* Nút Pass */
+.pass-row .pill.muted{
+  background: #a8eada; color: #1b463f;
+  padding: 8px 16px; border-radius: 999px; border: 0;
+  box-shadow: inset 0 1px 0 #ffffff70, 0 1px 0 #00000025;
+}
+
+/* Nút nhỏ trên topbar */
+.btn.pill.secondary.sm{
+  padding: 8px 16px; border-radius: 999px; font-weight: 700;
+}
+
+/* Cột phải: thẻ điểm + nút */
+.game-right{ display: grid; gap: 16px; justify-items: center; }
+.score-card{
+  width: 200px; height: 86px;
+  background: #ead8c2;
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.28), inset 0 2px 0 #ffffff90, inset 0 -2px 0 #00000018;
+  display:flex; align-items:center; justify-content: space-between;
+  padding: 10px 16px;
+}
+.score-disc{
+  width: 56px; height: 56px; border-radius: 50%;
+  box-shadow: 0 6px 12px rgba(0,0,0,.45), inset 0 8px 12px rgba(255,255,255,.35), inset 0 -8px 14px rgba(0,0,0,.35);
+}
+.score-disc.black{ background: radial-gradient(#222, #000); }
+.score-disc.white{
+  background: radial-gradient(#fff, #ddd);
+  box-shadow: 0 6px 12px rgba(0,0,0,.25), inset 0 10px 14px rgba(255,255,255,.85), inset 0 -8px 14px rgba(0,0,0,.2);
+}
+.score-num{ font-size: 32px; font-weight: 900; color: #7c2f1e; letter-spacing: .5px; }
+
+/* Nút to Start/Undo */
+.btn.orange.big{
+  width: 200px; padding: 14px 20px; border-radius: 16px;
+  background: #d8893b; color: #1a1206; border: 0;
+  box-shadow: 0 12px 24px rgba(0,0,0,.25), inset 0 1px 0 #ffffff40;
+  font-weight: 800;
+}
+.btn.orange.big:hover{ background: #c67e36; }
+.btn.ghost.big{
+  width: 200px; padding: 14px 20px; border-radius: 16px;
+  background: #f2f5f9; color: #0b1524; border: 0;
+  box-shadow: 0 12px 24px rgba(0,0,0,.2), inset 0 1px 0 #ffffff;
+  font-weight: 800;
+}
+
+/* Overlay + modal kết thúc ván */
+.modal-overlay{
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  display: flex; align-items: center; justify-content: center; z-index: 1000;
+}
+.modal{
+  background: #0d1117; color: #fff; border-radius: 16px;
+  padding: 24px 28px; min-width: 320px; max-width: 90vw;
+  box-shadow: 0 10px 40px rgba(0,0,0,.35); text-align: center;
+}
+.modal-title{ margin: 0 0 6px; font-size: 22px; }
+.modal-sub{ opacity: .9; margin: 0 0 16px; }
+.modal-title.win{ color: #22c55e; }   /* xanh lá */
+.modal-title.lose{ color: #ef4444; }  /* đỏ */
+.modal-title.draw{ color: #eab308; }  /* vàng */

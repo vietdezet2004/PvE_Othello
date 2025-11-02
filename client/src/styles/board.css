@@ -1,0 +1,65 @@
+/* ===== Khung gỗ + bảng 8x8 + khay ===== */
+.board-frame{
+  --trayW: 160px;
+  display: grid;
+  grid-template-columns: calc(var(--cell)*8) var(--trayW);
+  gap: 0;
+  padding: 16px;
+  border-radius: 14px;
+  background:
+    linear-gradient(160deg, var(--wood1), var(--wood2)) padding-box,
+    linear-gradient(180deg, #00000030, #00000030) border-box;
+  border: 12px solid transparent;
+  box-shadow: inset 0 1px 0 #ffffff10, inset 0 -1px 0 #00000025, 0 14px 28px rgba(0,0,0,.4);
+}
+
+.board-8x8{
+  width: calc(var(--cell)*8);
+  height: calc(var(--cell)*8);
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  gap: var(--gap);
+  background: #00000018;
+  box-shadow: inset 0 1px 0 #ffffff18, inset 0 -1px 0 #00000030;
+}
+
+.board-tray{
+  width: var(--trayW); height: calc(var(--cell)*8);
+  border-radius: 8px;
+  background: linear-gradient(160deg, var(--tray), var(--tray2));
+  box-shadow: inset 0 1px 0 #ffffff10, inset 0 -2px 0 #00000035;
+}
+
+/* ===== Ô, quân, gợi ý, đánh dấu ===== */
+.cell{
+  position: relative; border-radius: 6px; cursor: pointer;
+  transition: transform .05s ease;
+  box-shadow: inset 0 1px 0 #ffffff0a, inset 0 -1px 0 #00000024;
+}
+.cell.dk{ background: var(--tan); }
+.cell.lt{ background: var(--green); }
+.cell:hover{ transform: translateY(-1px); }
+.cell.disabled{ pointer-events:none; filter: saturate(.85) opacity(.95); }
+
+.disc{
+  position:absolute; inset: 10%; border-radius: 50%;
+  box-shadow: inset 0 8px 12px #00000060, inset 0 -6px 10px #ffffff50, 0 3px 3px #00000065;
+}
+.disc.black{ background: radial-gradient(#222, #000); }
+.disc.white{
+  background: radial-gradient(#fff, #ddd);
+  box-shadow: inset 0 10px 14px #00000025, inset 0 -6px 10px #ffffffcc, 0 3px 3px #00000040;
+}
+
+/* chấm gợi ý */
+.dot{ position:absolute; inset: 38%; border-radius:50%; background: #86f0ce; opacity:.75; }
+
+/* vòng đánh dấu nước gần nhất */
+.last{
+  position:absolute; inset:8%; border-radius:50%;
+  border: 4px solid currentColor; pointer-events:none;
+  box-shadow: 0 0 0 2px #00000040, inset 0 0 0 2px #00000020;
+}
+.last.human{ color: var(--accent); } /* xanh dương */
+.last.ai{ color: var(--accent2); }   /* đỏ */
